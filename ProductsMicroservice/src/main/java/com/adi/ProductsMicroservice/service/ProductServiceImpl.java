@@ -1,6 +1,7 @@
 package com.adi.ProductsMicroservice.service;
 
 import com.adi.ProductsMicroservice.model.Product;
+import com.adi.core.ProductCreatedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

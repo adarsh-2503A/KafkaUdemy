@@ -1,4 +1,4 @@
-package com.adi.ProductsMicroservice.service;
+package com.adi.core;
 
 public class ProductCreatedEvent {
     private String productId;
