@@ -2,6 +2,7 @@ package com.adi.ProductsMicroservice.service;
 
 import com.adi.ProductsMicroservice.model.Product;
 import com.adi.core.ProductCreatedEvent;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,10 +29,11 @@ public class ProductServiceImpl implements ProductService{
     public String createProduct(Product product) {
         String productId= UUID.randomUUID().toString();
         ProductCreatedEvent productCreatedEvent=new ProductCreatedEvent(productId,product.getTitle(),product.getPrice(),product.getQuantity());
-
+        ProducerRecord<String,ProductCreatedEvent> record=new ProducerRecord<>(TOPIC_NAME,productId,productCreatedEvent);
+        record.headers().add("messageId",UUID.randomUUID().toString().getBytes());
         //synchronous
         try{
-            SendResult<String,ProductCreatedEvent> result=kafkaTemplate.send(TOPIC_NAME,productId,productCreatedEvent).get();
+            SendResult<String,ProductCreatedEvent> result=kafkaTemplate.send(record).get();
             LOGGER.info("Message sent successfully "+result.getRecordMetadata());
             LOGGER.info("Topic: "+result.getRecordMetadata().topic());
             LOGGER.info("Partition: "+result.getRecordMetadata().partition());
